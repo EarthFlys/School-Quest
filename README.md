@@ -13,8 +13,6 @@
 
 ## 🛠️ เทคโนโลยีที่ใช้ (Tech Stack)
 
-> *หมายเหตุ: สามารถปรับแก้รายชื่อเทคโนโลยีด้านล่างให้ตรงกับที่ใช้จริงในโปรเจกต์ได้เลยครับ*
-
 - **Frontend:** HTML, CSS, JavaScript
 - **Backend & Database:** Supabase
 - **Deployment:** Vercel
