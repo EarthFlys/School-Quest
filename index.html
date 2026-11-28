@@ -170,6 +170,9 @@
       <button data-act="page" data-page="tasks" class="mobile-nav-btn" title="งานของฉัน">
         <span class="mn-icon">📝</span>
       </button>
+      <button data-act="page" data-page="books" class="mobile-nav-btn" title="มุมหนังสือ">
+        <span class="mn-icon">📚</span>
+      </button>
       <button data-act="page" data-page="members" class="mobile-nav-btn" title="สมาชิกและอันดับ">
         <span class="mn-icon">👥</span>
       </button>
@@ -410,22 +413,6 @@
       <div class="modal-buttons">
         <button type="button" class="btn btn-secondary" data-act="close">ยกเลิก</button>
         <button type="submit" class="btn btn-confirm" id="bookSubmit">เพิ่มหนังสือ 📚</button>
-      </div>
-    </form>
-        <!-- ฟอร์มงานส่วนตัว (ทุกคนใช้ได้) -->
-    <form class="modal-box box" id="taskForm" autocomplete="off">
-      <button type="button" class="close-btn" data-act="close" aria-label="ปิด">✕</button>
-      <input type="hidden" name="id">
-      <h2 id="taskFormTitle">📝 เพิ่มงานของฉัน</h2>
-      <label>ชื่องาน <input name="title" required maxlength="100" placeholder="เช่น อ่านสรุปเคมีบทที่ 3"></label>
-      <div class="row">
-        <label>วิชา <select name="subject" id="taskSubject"></select></label>
-        <label>กำหนดส่ง <input name="due" type="date"></label>
-      </div>
-      <label>โน้ต <textarea name="note" rows="2" placeholder="ไม่ใส่ก็ได้"></textarea></label>
-      <div class="row">
-        <button type="button" class="btn" data-act="close">ยกเลิก</button>
-        <button type="submit" class="btn primary" id="taskSubmit">เพิ่มงาน</button>
       </div>
     </form>
 
