@@ -203,6 +203,7 @@ body {
 
 /* FAB */
 .fab-add {
+  font-family: var(--font-main);
   position: fixed;
   bottom: 92px;
   right: 20px;
