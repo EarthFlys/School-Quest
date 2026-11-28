@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f4f4f6">
+<meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="School Quest">
@@ -11,29 +11,44 @@
 <link rel="manifest" href="manifest.json">
 <title>School Quest · ม.6/12</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
-<div class="bg-animation"></div>
-<div class="bg-glow"></div>
-<div class="bg-glow g2"></div>
+<!-- Ambient background effects -->
+<div class="bg-pattern"></div>
+<div class="bg-orb orb-1"></div>
+<div class="bg-orb orb-2"></div>
 
 <!-- ========== หน้าล็อกอิน / สมัครสมาชิก ========== -->
 <section class="auth hidden" id="auth">
   <div class="auth-box box pop">
-    <div class="logo">🎒</div>
-    <h1 class="pixel-title">SCHOOL<br><span>QUEST</span></h1>
-    <p class="blink">▶ PRESS START</p>
+    <div class="logo-wrap">
+      <div class="logo">🎒</div>
+      <div class="logo-badge">M.6/12</div>
+    </div>
+    <h1 class="brand-title">SCHOOL <span>QUEST</span></h1>
+    <p class="brand-subtitle">แอปจัดการการบ้าน · ตารางเรียน · ตารางใส่ชุด</p>
+    
     <div class="auth-tabs">
       <button type="button" class="active" data-mode="login">เข้าสู่ระบบ</button>
       <button type="button" data-mode="register">สมัครใหม่</button>
     </div>
+    
     <form id="authForm" autocomplete="off">
       <div class="only-register reg-fields">
-        <label>ชื่อที่ให้เรียก <input name="name" placeholder="เช่น ต้น"></label>
-        <label>ห้องเรียน <input name="room" placeholder="เช่น ม.6/12" value="ม.6/12"></label>
-        <label>เลือกรูปโปรไฟล์ของคุณ</label>
+        <label>
+          <span>ชื่อที่ให้เพื่อนเรียก</span>
+          <input name="name" placeholder="เช่น ต้น, กานต์, แพร">
+        </label>
+        <label>
+          <span>ห้องเรียน</span>
+          <input name="room" placeholder="เช่น ม.6/12" value="ม.6/12">
+        </label>
+        <label>
+          <span>เลือกอวาตาร์ประจำตัว</span>
+        </label>
         <div class="avatar-picker" id="avatarPicker">
           <span class="sel" data-av="🐱">🐱</span>
           <span data-av="🦊">🦊</span>
@@ -43,11 +58,19 @@
           <span data-av="🚀">🚀</span>
         </div>
       </div>
-      <label>ชื่อผู้ใช้ 
-  <input name="username" required autocomplete="off" autocapitalize="off" autocorrect="off" data-lpignore="true" spellcheck="false" placeholder="username (ถ้าเป็นหัวหน้า ใส่ชื่อเฉพาะ)">
-</label>
-      <label>รหัสผ่าน <input name="password" type="password" required minlength="4" autocapitalize="off" autocorrect="off" placeholder="รหัสผ่าน"></label>
-      <button class="btn primary" type="submit">START ▶</button>
+      
+      <label>
+        <span>ชื่อผู้ใช้ (Username)</span>
+        <input name="username" required autocomplete="off" autocapitalize="off" autocorrect="off" data-lpignore="true" spellcheck="false" placeholder="username ภาษาอังกฤษ">
+      </label>
+      <label>
+        <span>รหัสผ่าน</span>
+        <input name="password" type="password" required minlength="4" autocapitalize="off" autocorrect="off" placeholder="รหัสผ่านอย่างน้อย 4 ตัวอักษร">
+      </label>
+      
+      <button class="btn btn-confirm full-btn" type="submit">
+        <span>เข้าสู่ระบบเลย ✨</span>
+      </button>
       <p class="auth-msg" id="authMsg"></p>
     </form>
   </div>
@@ -55,33 +78,111 @@
 
 <!-- ========== ตัวแอปหลัก ========== -->
 <div class="app hidden" id="app">
+  <!-- Sidebar สำหรับ Desktop -->
   <aside class="sidebar">
-    <div class="brand"><span>🎒</span><b>SCHOOL<br><em>QUEST</em></b></div>
-    <div class="profile box">
-      <div class="avatar" id="avatarDisplay">🐱</div>
-      <div style="min-width:0">
-        <b id="sideName">ชื่อผู้ใช้</b>
-        <small id="sideRoom">ม.6/12</small>
+    <div class="brand">
+      <div class="brand-icon">🎒</div>
+      <div class="brand-text">
+        <b>SCHOOL QUEST</b>
+        <small id="sideRoomDesktop">ม.6/12</small>
       </div>
     </div>
+    
+    <div class="profile-card box">
+      <div class="avatar" id="avatarDisplay">🐱</div>
+      <div class="profile-meta">
+        <b id="sideName">ชื่อผู้ใช้</b>
+        <span class="room-chip" id="sideRoom">ม.6/12</span>
+      </div>
+    </div>
+
+    <!-- Quick action button -->
+    <button class="btn btn-add-quick" data-act="open-task-modal">
+      <span class="plus-icon">＋</span>
+      <span>เพิ่มงานของฉันเอง</span>
+    </button>
+    
     <nav class="nav">
-      <button data-act="page" data-page="home" class="active"><span>🏠</span><em>หน้าหลัก</em></button>
-      <button data-act="page" data-page="timetable"><span>📅</span><em>ตารางเรียน</em></button>
-      <button data-act="page" data-page="quests"><span>⚔️</span><em>เควสห้องเรียน</em><i id="badge"></i></button>
-      <button data-act="page" data-page="activities"><span>🎪</span><em>กิจกรรมห้อง</em></button>
-      <button data-act="page" data-page="calendar"><span>🗓️</span><em>ปฏิทิน</em></button>
-      <button data-act="page" data-page="members"><span>👥</span><em>สมาชิก</em></button>
-      <button data-act="page" data-page="books"><span>📚</span><em>มุมหนังสือ</em></button>
+      <button data-act="page" data-page="home" class="active">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">หน้าหลัก</span>
+      </button>
+      <button data-act="page" data-page="uniform">
+        <span class="nav-icon">👕</span>
+        <span class="nav-label">ตารางใส่ชุด</span>
+      </button>
+      <button data-act="page" data-page="timetable">
+        <span class="nav-icon">📅</span>
+        <span class="nav-label">ตารางเรียน</span>
+      </button>
+      <button data-act="page" data-page="quests">
+        <span class="nav-icon">⚔️</span>
+        <span class="nav-label">เควสห้องเรียน</span>
+        <i id="badge" class="badge-count"></i>
+      </button>
+      <button data-act="page" data-page="tasks">
+        <span class="nav-icon">📝</span>
+        <span class="nav-label">งานของฉัน</span>
+      </button>
+      <button data-act="page" data-page="activities">
+        <span class="nav-icon">🎪</span>
+        <span class="nav-label">กิจกรรมห้อง</span>
+      </button>
+      <button data-act="page" data-page="calendar">
+        <span class="nav-icon">🗓️</span>
+        <span class="nav-label">ปฏิทิน</span>
+      </button>
+      <button data-act="page" data-page="members">
+        <span class="nav-icon">👥</span>
+        <span class="nav-label">สมาชิก</span>
+      </button>
+      <button data-act="page" data-page="books">
+        <span class="nav-icon">📚</span>
+        <span class="nav-label">มุมหนังสือ</span>
+      </button>
     </nav>
+    
     <div class="side-foot">
-      <button class="btn sm" data-act="theme" title="สลับโหมด">🌓</button>
-      <button class="btn sm" data-act="logout" title="ออกจากระบบ">🚪 ออก</button>
+      <button class="btn sm ghost" data-act="theme" title="สลับโหมดมืด/สว่าง">🌓 ธีม</button>
+      <button class="btn sm ghost danger" data-act="logout" title="ออกจากระบบ">🚪 ออก</button>
     </div>
   </aside>
+
+  <!-- Mobile Floating Capsule Navigation Bar (ตามแนวภาพเรฟเฟอเรนซ์) -->
+  <div class="mobile-nav-wrapper">
+    <nav class="mobile-nav-bar">
+      <button data-act="page" data-page="home" class="mobile-nav-btn active" title="หน้าหลัก">
+        <span class="mn-icon">🏠</span>
+      </button>
+      <button data-act="page" data-page="uniform" class="mobile-nav-btn" title="ตารางใส่ชุด">
+        <span class="mn-icon">👕</span>
+      </button>
+      <button data-act="page" data-page="timetable" class="mobile-nav-btn" title="ตารางเรียน">
+        <span class="mn-icon">📅</span>
+      </button>
+      <button data-act="open-task-modal" class="mobile-nav-btn mobile-add-btn" title="เพิ่มงานใหม่">
+        <span class="mn-icon">➕</span>
+      </button>
+      <button data-act="page" data-page="quests" class="mobile-nav-btn" title="เควสห้องเรียน">
+        <span class="mn-icon">⚔️</span>
+        <i id="mobileBadge" class="mn-badge"></i>
+      </button>
+      <button data-act="page" data-page="tasks" class="mobile-nav-btn" title="งานของฉัน">
+        <span class="mn-icon">📝</span>
+      </button>
+      <button data-act="page" data-page="members" class="mobile-nav-btn" title="สมาชิกและอันดับ">
+        <span class="mn-icon">👥</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Main Pages -->
   <main class="main">
     <section class="page active" id="page-home"></section>
+    <section class="page" id="page-uniform"></section>
     <section class="page" id="page-timetable"></section>
     <section class="page" id="page-quests"></section>
+    <section class="page" id="page-tasks"></section>
     <section class="page" id="page-activities"></section>
     <section class="page" id="page-calendar"></section>
     <section class="page" id="page-members"></section>
@@ -89,19 +190,102 @@
   </main>
 </div>
 
+<!-- Floating Action Button for Adding Task -->
+<button class="fab-add" data-act="open-task-modal" title="เพิ่มงานเองได้เลย!">
+  <span class="fab-icon">✏️</span>
+  <span class="fab-text">+ เพิ่มงานเอง</span>
+</button>
+
+<!-- ========== MODALS ========== -->
 <div class="modal" id="modal">
   <div class="modal-backdrop" data-act="close"></div>
   <div class="modal-content">
+    <div class="modal-handle"></div>
 
-    <!-- ฟอร์มเพิ่มเควส (สำหรับหัวหน้า) -->
+    <!-- ฟอร์มเพิ่มงานส่วนตัว (สำหรับทุกคน ใช้งานได้ทันที) -->
+    <form class="modal-box box" id="taskForm" autocomplete="off">
+      <button type="button" class="close-btn" data-act="close" aria-label="ปิด">✕</button>
+      <input type="hidden" name="id">
+      <div class="modal-header">
+        <span class="m-icon">📝</span>
+        <div>
+          <h2 id="taskFormTitle">เพิ่มงานของฉันเอง</h2>
+          <p class="modal-sub">บันทึกการบ้าน งานส่วนตัว หรือสิ่งที่ต้องทำ</p>
+        </div>
+      </div>
+      
+      <label>
+        <span>ชื่องาน / สิ่งที่ต้องทำ *</span>
+        <input name="title" required placeholder="เช่น แบบฝึกหัดคณิตศาสตร์ หน้า 45">
+      </label>
+      
+      <div class="row">
+        <label>
+          <span>หมวดหมู่ / วิชา</span>
+          <select name="category">
+            <option value="การบ้าน">📚 การบ้าน</option>
+            <option value="คณิตศาสตร์">📐 คณิตศาสตร์</option>
+            <option value="วิทยาศาสตร์">🔬 วิทยาศาสตร์</option>
+            <option value="ภาษาไทย">📖 ภาษาไทย</option>
+            <option value="ภาษาอังกฤษ">🔤 ภาษาอังกฤษ</option>
+            <option value="สังคมศึกษา">🌍 สังคมศึกษา</option>
+            <option value="สุขศึกษา/พละ">🏃‍♂️ สุขศึกษา/พละ</option>
+            <option value="งานกลุ่ม">👥 งานกลุ่ม</option>
+            <option value="สอบย่อย">🎯 อ่านเตรียมสอบ</option>
+            <option value="ส่วนตัว">⭐ ธุระส่วนตัว</option>
+          </select>
+        </label>
+        
+        <label>
+          <span>กำหนดส่ง / วันที่ต้องทำ</span>
+          <input name="due" type="date">
+        </label>
+      </div>
+
+      <label>
+        <span>ระดับความยาก / XP ที่จะได้รับ</span>
+        <select name="diff">
+          <option value="easy">⭐ ง่าย (+10 XP & 5 เหรียญ)</option>
+          <option value="normal" selected>⭐⭐ ปานกลาง (+20 XP & 10 เหรียญ)</option>
+          <option value="hard">⭐⭐⭐ ยาก/งานใหญ่ (+40 XP & 20 เหรียญ)</option>
+        </select>
+      </label>
+
+      <label>
+        <span>รายละเอียด / ข้อความเตือนความจำ</span>
+        <textarea name="note" rows="2" placeholder="เช่น ส่งก่อน 16.00 น. นำกระดาษกราฟไปด้วย"></textarea>
+      </label>
+
+      <div class="modal-buttons">
+        <button type="button" class="btn btn-secondary" data-act="close">ยกเลิก</button>
+        <button type="submit" class="btn btn-confirm" id="taskSubmit">บันทึกงาน ✨</button>
+      </div>
+    </form>
+
+    <!-- ฟอร์มเพิ่มเควส (สำหรับหัวหน้าห้อง) -->
     <form class="modal-box box" id="questForm" autocomplete="off">
       <button type="button" class="close-btn" data-act="close" aria-label="ปิด">✕</button>
       <input type="hidden" name="id">
-      <h2 id="questFormTitle">⚔️ มอบหมายเควสให้ห้อง</h2>
-      <label>ชื่อเควส / การบ้าน <input name="title" required placeholder="เช่น ทำแบบฝึกหัด หน้า 50"></label>
+      <div class="modal-header">
+        <span class="m-icon">⚔️</span>
+        <div>
+          <h2 id="questFormTitle">มอบหมายเควสให้ห้อง</h2>
+          <p class="modal-sub">ประกาศการบ้านหรือเควสให้เพื่อนทุกคนในห้อง</p>
+        </div>
+      </div>
+
+      <label>
+        <span>ชื่อเควส / การบ้าน *</span>
+        <input name="title" required placeholder="เช่น ใบงานฟิสิกส์เรื่องแรงและการเคลื่อนที่">
+      </label>
+      
       <div class="row">
-        <label>คุณครู <select name="teacher" id="teacherSelect"></select></label>
-        <label>ประเภท
+        <label>
+          <span>คุณครูผู้สอน</span>
+          <select name="teacher" id="teacherSelect"></select>
+        </label>
+        <label>
+          <span>ประเภทงาน</span>
           <select name="type">
             <option value="การบ้าน">การบ้าน</option>
             <option value="งานกลุ่ม">งานกลุ่ม</option>
@@ -110,9 +294,14 @@
           </select>
         </label>
       </div>
+      
       <div class="row">
-        <label>กำหนดส่ง <input name="due" type="date" required></label>
-        <label>ระดับความยาก
+        <label>
+          <span>กำหนดส่ง *</span>
+          <input name="due" type="date" required>
+        </label>
+        <label>
+          <span>ระดับความยาก</span>
           <select name="diff">
             <option value="easy">⭐ ง่าย (+10 XP)</option>
             <option value="normal" selected>⭐⭐ ปานกลาง (+20 XP)</option>
@@ -120,10 +309,15 @@
           </select>
         </label>
       </div>
-      <label>รายละเอียดเพิ่มเติม <textarea name="note" rows="2" placeholder="เช่น ทำข้อคู่ทั้งหมด ส่งในคาบ"></textarea></label>
-      <div class="row">
-        <button type="button" class="btn" data-act="close">ยกเลิก</button>
-        <button type="submit" class="btn primary" id="questSubmit">ประกาศให้ทั้งห้อง</button>
+      
+      <label>
+        <span>รายละเอียดเพิ่มเติม</span>
+        <textarea name="note" rows="2" placeholder="เช่น ทำข้อคู่ทั้งหมด ส่งในคาบ"></textarea>
+      </label>
+      
+      <div class="modal-buttons">
+        <button type="button" class="btn btn-secondary" data-act="close">ยกเลิก</button>
+        <button type="submit" class="btn btn-confirm" id="questSubmit">ประกาศให้เพื่อนทั้งห้อง 📢</button>
       </div>
     </form>
 
@@ -131,55 +325,117 @@
     <form class="modal-box box" id="actForm" autocomplete="off">
       <button type="button" class="close-btn" data-act="close" aria-label="ปิด">✕</button>
       <input type="hidden" name="id">
-      <h2 id="actFormTitle">🎪 เพิ่มกิจกรรมห้องเรียน</h2>
-      <label>ชื่องาน / กิจกรรม <input name="title" required placeholder="เช่น ซ้อมกีฬาสี / ทำความสะอาดห้อง"></label>
-      <div class="row">
-        <label>วันที่เริ่ม <input name="date" type="date" required></label>
-        <label>วันสิ้นสุด (ถ้าจัดหลายวัน) <input name="end_date" type="date"></label>
+      <div class="modal-header">
+        <span class="m-icon">🎪</span>
+        <div>
+          <h2 id="actFormTitle">เพิ่มกิจกรรมห้องเรียน</h2>
+          <p class="modal-sub">ประกาศกิจกรรม นัดหมาย หรือกิจกรรมกลุ่ม</p>
+        </div>
       </div>
-      <label>ผู้รับผิดชอบ <input name="assignee" placeholder="เช่น เวรทำความสะอาดกลุ่ม 1"></label>
-      <label>รายละเอียด <textarea name="description" rows="2" placeholder="รายละเอียดเพิ่มเติมของกิจกรรม"></textarea></label>
+      
+      <label>
+        <span>ชื่องาน / กิจกรรม *</span>
+        <input name="title" required placeholder="เช่น ซ้อมเชียร์กีฬาสี / จัดบอร์ดห้อง">
+      </label>
       <div class="row">
-        <button type="button" class="btn" data-act="close">ยกเลิก</button>
-        <button type="submit" class="btn primary" id="actSubmit">บันทึกกิจกรรม</button>
+        <label>
+          <span>วันที่เริ่ม *</span>
+          <input name="date" type="date" required>
+        </label>
+        <label>
+          <span>วันสิ้นสุด (ถ้าจัดหลายวัน)</span>
+          <input name="end_date" type="date">
+        </label>
+      </div>
+      <label>
+        <span>ผู้รับผิดชอบ</span>
+        <input name="assignee" placeholder="เช่น เวรทำความสะอาดกลุ่ม 1, ตัวแทนห้อง">
+      </label>
+      <label>
+        <span>รายละเอียด</span>
+        <textarea name="description" rows="2" placeholder="รายละเอียดเพิ่มเติมของกิจกรรม"></textarea>
+      </label>
+      
+      <div class="modal-buttons">
+        <button type="button" class="btn btn-secondary" data-act="close">ยกเลิก</button>
+        <button type="submit" class="btn btn-confirm" id="actSubmit">บันทึกกิจกรรม 🎪</button>
       </div>
     </form>
-
 
     <!-- ฟอร์มเพิ่มหนังสือ -->
     <form class="modal-box box" id="bookForm" autocomplete="off">
       <button type="button" class="close-btn" data-act="close" aria-label="ปิด">✕</button>
       <input type="hidden" name="id">
-      <h2 id="bookFormTitle">📚 เพิ่มหนังสือเข้ามุมหนังสือ</h2>
-      <label>ชื่อหนังสือ / เอกสาร <input name="title" required placeholder="เช่น สรุปฟิสิกส์ ม.6 เล่ม 2"></label>
+      <div class="modal-header">
+        <span class="m-icon">📚</span>
+        <div>
+          <h2 id="bookFormTitle">เพิ่มหนังสือเข้ามุมหนังสือ</h2>
+          <p class="modal-sub">แชร์ลิงก์ Google Drive ชีทสรุป หรือหนังสือเรียน</p>
+        </div>
+      </div>
+      
+      <label>
+        <span>ชื่อหนังสือ / เอกสาร *</span>
+        <input name="title" required placeholder="เช่น สรุปฟิสิกส์ ม.6 เล่ม 2">
+      </label>
       <div class="row">
-        <label>หมวด / วิชา <input name="subject" list="subjectList" placeholder="เช่น วิทยาศาสตร์"></label>
-        <label>ผู้แต่ง / ครูผู้สอน <input name="author" placeholder="ไม่ใส่ก็ได้"></label>
+        <label>
+          <span>หมวด / วิชา</span>
+          <input name="subject" list="subjectList" placeholder="เช่น วิทยาศาสตร์">
+        </label>
+        <label>
+          <span>ผู้แต่ง / ผู้สอน</span>
+          <input name="author" placeholder="ไม่ใส่ก็ได้">
+        </label>
       </div>
       <datalist id="subjectList"></datalist>
-      <label>ลิงก์ Google Drive <input name="url" required inputmode="url" placeholder="วางลิงก์ที่คัดลอกจาก Drive"></label>
-      <small class="muted">ใน Drive ให้กด แชร์ → “ทุกคนที่มีลิงก์” (ผู้ดู) เพื่อนจะได้เปิดได้</small>
-      <label>รายละเอียดสั้นๆ <textarea name="description" rows="2" placeholder="เช่น ใช้ติวสอบกลางภาค บทที่ 1–3"></textarea></label>
+      <label>
+        <span>ลิงก์ Google Drive *</span>
+        <input name="url" required inputmode="url" placeholder="วางลิงก์ที่แชร์จาก Google Drive">
+      </label>
+      <small class="muted">💡 ใน Drive ให้เลือกแชร์ → “ทุกคนที่มีลิงก์” (ผู้ดู) เพื่อนจะได้เปิดได้</small>
+      <label>
+        <span>รายละเอียดสั้นๆ</span>
+        <textarea name="description" rows="2" placeholder="เช่น ใช้ติวสอบกลางภาค บทที่ 1–3"></textarea>
+      </label>
       <div class="cover-pick">
         <div class="cover-prev" id="coverPrev">📘</div>
         <div class="cover-ctrl">
           <button type="button" class="btn sm" data-act="pick-cover">🖼️ เลือกรูปปก</button>
           <button type="button" class="btn sm" id="coverClear">ลบรูปปก</button>
-          <small class="muted">ไม่ใส่ก็ได้ ถ้าเป็นไฟล์ Drive ระบบจะดึงหน้าปกให้เอง</small>
+          <small class="muted">ไม่ใส่ก็ได้ ถ้าระบบรองรับจะดึงหน้าแรกให้อัตโนมัติ</small>
         </div>
         <input type="file" id="coverFile" accept="image/*" hidden>
       </div>
+      <div class="modal-buttons">
+        <button type="button" class="btn btn-secondary" data-act="close">ยกเลิก</button>
+        <button type="submit" class="btn btn-confirm" id="bookSubmit">เพิ่มหนังสือ 📚</button>
+      </div>
+    </form>
+        <!-- ฟอร์มงานส่วนตัว (ทุกคนใช้ได้) -->
+    <form class="modal-box box" id="taskForm" autocomplete="off">
+      <button type="button" class="close-btn" data-act="close" aria-label="ปิด">✕</button>
+      <input type="hidden" name="id">
+      <h2 id="taskFormTitle">📝 เพิ่มงานของฉัน</h2>
+      <label>ชื่องาน <input name="title" required maxlength="100" placeholder="เช่น อ่านสรุปเคมีบทที่ 3"></label>
+      <div class="row">
+        <label>วิชา <select name="subject" id="taskSubject"></select></label>
+        <label>กำหนดส่ง <input name="due" type="date"></label>
+      </div>
+      <label>โน้ต <textarea name="note" rows="2" placeholder="ไม่ใส่ก็ได้"></textarea></label>
       <div class="row">
         <button type="button" class="btn" data-act="close">ยกเลิก</button>
-        <button type="submit" class="btn primary" id="bookSubmit">เพิ่มหนังสือ</button>
+        <button type="submit" class="btn primary" id="taskSubmit">เพิ่มงาน</button>
       </div>
     </form>
 
   </div>
 </div>
 
-<div class="levelup" id="levelup"><div id="luText">LEVEL UP!</div></div>
+<div class="levelup" id="levelup"><div id="luText">LEVEL UP! 🎉</div></div>
 <div class="toast box" id="toast"></div>
-<script src="app.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>
