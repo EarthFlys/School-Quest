@@ -1,0 +1,5 @@
+node_modules/
+.claude/
+supabase/.temp/
+.env
+.DS_Store

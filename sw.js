@@ -1,6 +1,6 @@
 // School Quest service worker: เน้นเครือข่ายก่อน (อัปเดตไฟล์แล้วเห็นทันที) และใช้แคชเมื่อออฟไลน์
 const V = "sq-v9";
-const ASSETS = ["./", "index.html", "style.css", "app.js", "manifest.json", "icon-192.png", "icon-512.png"];
+const ASSETS = ["./", "index.html", "css/style.css", "js/app.js", "manifest.json", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", e => {
   // แคชทีละไฟล์ ถ้าไฟล์ไหนไม่มี (เช่น ไอคอน) ไฟล์อื่นก็ยังถูกแคชตามปกติ
