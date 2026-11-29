@@ -228,7 +228,7 @@ body {
   .fab-add { bottom: 28px; right: 32px; }
 }
 @media (max-width: 900px) {
-  .fab-add { bottom: 92px; right: 16px; padding: 10px 16px; font-size: 13.5px; }
+  .fab-add { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); right: 16px; padding: 10px 16px; font-size: 13.5px; }
 }
 
 /* Inputs & Forms */
@@ -382,14 +382,17 @@ input:focus, select:focus, textarea:focus {
   .app { grid-template-columns: 1fr; }
   .sidebar { display: none; }
   .mobile-nav-wrapper {
-    display: block; position: fixed; bottom: 14px; left: 0; right: 0; z-index: 50; padding: 0 14px; pointer-events: none;
+    display: block; position: fixed; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); left: 0; right: 0; z-index: 50; padding: 0 14px; pointer-events: none;
   }
   .mobile-nav-bar {
     pointer-events: auto; max-width: 520px; margin: 0 auto; background: var(--green-nav);
     border: var(--border-width) solid var(--border); border-radius: var(--radius-pill); padding: 6px 8px;
-    display: flex; align-items: center; justify-content: space-around;
+    display: flex; align-items: center; justify-content: flex-start; gap: 2px; overflow-x: auto; scrollbar-width: none;
     box-shadow: 0 6px 0 var(--border), 0 12px 24px rgba(0, 0, 0, 0.25);
   }
+  .mobile-nav-bar::-webkit-scrollbar { display: none; }
+  .mobile-nav-bar > :first-child { margin-left: auto; }
+  .mobile-nav-bar > :last-child { margin-right: auto; }
   .mobile-nav-btn {
     position: relative; width: 38px; height: 38px; border: none; background: transparent;
     border-radius: var(--radius-pill); display: grid; place-items: center; cursor: pointer; transition: all 0.2s ease;
@@ -408,7 +411,7 @@ input:focus, select:focus, textarea:focus {
 /* Main Content */
 .main { padding: 30px clamp(16px, 4vw, 44px) 130px; max-width: 1060px; width: 100%; margin: 0 auto; min-width: 0; }
 @media (max-width: 900px) {
-  .main { padding-bottom: 100px; }
+  .main { padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
 }
 .page-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
 .ph-left { display: flex; align-items: center; gap: 14px; }
@@ -740,7 +743,7 @@ input:focus, select:focus, textarea:focus {
 @media (max-width: 600px) {
   .modal { padding: 12px; }
   .modal-content { width: 100%; max-width: none; }
-  .modal-box { padding: 22px 16px; border-radius: var(--radius-lg); max-height: calc(100vh - 24px); overflow-y: auto; }
+  .modal-box { padding: 22px 16px; border-radius: var(--radius-lg); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; }
 }
 .modal[data-form="task"].open #taskForm,
 .modal[data-form="quest"].open #questForm,
@@ -772,10 +775,11 @@ input:focus, select:focus, textarea:focus {
 }
 .member-chip.ok { background: var(--green-light); color: #065f46; }
 .toast {
-  position: fixed; top: 20px; left: 50%; transform: translate(-50%, -220%); z-index: 120;
-  padding: 12px 22px; font-weight: 800; font-size: 14px; border-radius: var(--radius-pill);
+  position: fixed; top: calc(20px + env(safe-area-inset-top, 0px)); left: 50%; transform: translate(-50%, -260%); z-index: 120;
+  width: max-content; max-width: min(92vw, 520px); text-align: center; line-height: 1.4;
+  padding: 12px 22px; font-weight: 800; font-size: 14px; border-radius: 22px;
   background: var(--panel); color: var(--text); border: var(--border-width) solid var(--border);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18); transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18); transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); pointer-events: none;
 }
 .toast.show { transform: translate(-50%, 0); }
 .levelup {
@@ -784,3 +788,15 @@ input:focus, select:focus, textarea:focus {
 }
 .levelup.show { opacity: 1; }
 .levelup div { font-size: clamp(32px, 8vw, 56px); font-weight: 900; color: var(--yellow); text-shadow: 0 4px 0 var(--border); text-align: center; }
+
+/* ===== แก้บัคเพิ่มเติม ===== */
+.qc-subject, .qc-note, .tt-info-col b, .rank-info small { overflow-wrap: anywhere; }
+input[type="date"] { min-width: 0; min-height: 46px; -webkit-appearance: none; appearance: none; }
+.tt .day { box-shadow: inset 6px 0 0 var(--dc, transparent); }           /* ใช้สีประจำวัน (เดิมตั้งค่าไว้แต่ไม่ได้ใช้) */
+.day-item.done .t b { text-decoration: line-through; opacity: 0.6; }
+.progress .who h4 { font-weight: 800; }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+.auth-box.shake { animation: shake 0.4s ease; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

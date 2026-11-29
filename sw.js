@@ -1,9 +1,10 @@
 // School Quest service worker: เน้นเครือข่ายก่อน (อัปเดตไฟล์แล้วเห็นทันที) และใช้แคชเมื่อออฟไลน์
-const V = "sq-v8";
+const V = "sq-v9";
 const ASSETS = ["./", "index.html", "style.css", "app.js", "manifest.json", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(V).then(c => c.addAll(ASSETS)).catch(() => {}));
+  // แคชทีละไฟล์ ถ้าไฟล์ไหนไม่มี (เช่น ไอคอน) ไฟล์อื่นก็ยังถูกแคชตามปกติ
+  e.waitUntil(caches.open(V).then(c => Promise.allSettled(ASSETS.map(a => c.add(a)))));
   self.skipWaiting();
 });
 self.addEventListener("activate", e => {
@@ -16,7 +17,7 @@ self.addEventListener("fetch", e => {
     fetch(r).then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(V).then(c => c.put(r, copy)); }
       return res;
-    }).catch(() => caches.match(r).then(m => m || caches.match("index.html")))
+    }).catch(() => caches.match(r).then(m => m || (r.mode === "navigate" ? caches.match("index.html") : Response.error())))
   );
 });
 self.addEventListener("push", e => {
