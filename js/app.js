@@ -1,14 +1,9 @@
-// ===================== 0) ตั้งค่า SUPABASE & หัวหน้าห้อง =====================
+
 const SUPABASE_URL = "https://dmiunmotmbnsswspnzjt.supabase.co";
-const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRtaXVubW90bWJuc3N3c3Buemp0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcxMjY0MDMsImV4cCI6MjA5MjcwMjQwM30.euitW1by8xkBnH3YtTOf2v6gWazVJLebyPDXF_COOYM"; // (ใช้คีย์ของคุณตัวเดิมได้เลยครับ)
+const SUPABASE_KEY = "sb_publishable_0wNEgBPE9JCxeV1Rg1M1GA_Gde0FHpt";
 
-<<<<<<< Updated upstream
 const sbClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;   // ถ้า CDN โหลดไม่ได้ แอปยังทำงานต่อ (ไม่มี realtime)
-=======
-const sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
->>>>>>> Stashed changes
 
-// 👑 ตั้งค่ารายชื่อบัญชีหัวหน้าห้อง (เพิ่มชื่อและรหัสผ่านได้หลายคน)
 const LEADERS = {
   "gun": "gunzaza",
   "earthflyszx_": "earthzaza",
@@ -59,11 +54,10 @@ const SCHEDULE = {
   S("ศ33102", "ครูธัญพิมล", "ช201"), null, null],
 };
 
-// ชุดไปโรงเรียนรายวัน (จ-ศ)
 const UNIFORM = {
-  1: { day: "วันจันทร์", name: "ชุดพละ", icon: "🏃‍♂️", color: "#10b981", badge: "พละ", },
-  2: { day: "วันอังคาร", name: "ชุดนักเรียน", icon: "🎒", color: "#3b82f6", badge: "นักเรียน", },
-  3: { day: "วันพุธ", name: "ชุดพละ", icon: "🏃‍♂️", color: "#10b981", badge: "พละ", },
+  1: { day: "วันจันทร์", name: "ชุดพละ", icon: "🏃‍♂️", color: "#10b981", badge: "พละ" },
+  2: { day: "วันอังคาร", name: "ชุดนักเรียน", icon: "🎒", color: "#3b82f6", badge: "นักเรียน" },
+  3: { day: "วันพุธ", name: "ชุดพละ", icon: "🏃‍♂️", color: "#10b981", badge: "พละ" },
   4: { day: "วันพฤหัสบดี", name: "ชุดนักเรียน", icon: "🎒", color: "#3b82f6", badge: "นักเรียน" },
   5: { day: "วันศุกร์", name: "ชุดพละ", icon: "🏃‍♂️", color: "#10b981", badge: "พละ" },
 };
@@ -77,7 +71,7 @@ const GROUPS = {
 const GRAY = "#94a3b8";
 const DAYS = ["อาทิตย์", "จันทร์", "อังคาร", "พุธ", "พฤหัสบดี", "ศุกร์", "เสาร์"];
 const DAY_COLOR = { 1: "#fde047", 2: "#f9a8d4", 3: "#86efac", 4: "#fdba74", 5: "#93c5fd" };
-// ===== ตัวช่วย: วิชาของครู / ชุดนักเรียน / XP ตามช่วงเวลา =====
+
 const GROUP_ICON = { "ว": "🔬", "ค": "📐", "ท": "📖", "อ": "🔤", "ส": "🌏", "พ": "🏃", "ศ": "🎨", "ก": "🧭" };
 const TEACHER_GROUP = {};
 Object.values(SCHEDULE).flat().forEach(s => {
@@ -141,7 +135,6 @@ const QUOTES = [
   "หัวหน้าห้องประกาศงานใหม่แล้วจ้า เช็กกันด้วยเด้อ!", "อย่าลืมเช็คงานนะงับเพื่อนๆ จุ้บๆ",
   "ตามงานด้วยเด้อ", "งานก็เหมือนเงิน ไม่มี", "หัวหน้าห้องลั่นจัด"
 ];
-const EV = { "สอบ": { icon: "📝", color: "#ef4444" }, "กิจกรรม": { icon: "🎪", color: "#a855f7" }, "วันหยุด": { icon: "🏖️", color: "#22c55e" }, "อื่นๆ": { icon: "📌", color: "#64748b" } };
 const levelOf = xp => Math.floor(xp / 100) + 1;
 const rank = lv => Math.min(Math.floor((lv - 1) / 2), PETS.length - 1);
 const BADGES = [
@@ -265,20 +258,16 @@ const isQuestDone = id => D.hw.some(h => h.id === id && h.done);
 const memberDone = (m, id) => m.username === user ? isQuestDone(id)
   : (m.data?.hw || []).some(h => h.id === id && h.done);
 
-// เขียน HTML เฉพาะเมื่อเนื้อหาเปลี่ยน และไม่เล่นแอนิเมชันซ้ำตอนรีเฟรชเงียบๆ
 function put(id, html) {
   const el = $("#page-" + id);
+  if (!el) return;
   if (el._h === html) return;
   el.classList.toggle("quiet", !!el._h && el.classList.contains("active"));
   el.innerHTML = html; el._h = html;
 }
 const PUT = new Proxy({}, { set(_, id, html) { put(id, html); return true; } });
-<<<<<<< Updated upstream
-const byDue = (a, b) => (a.due || "").localeCompare(b.due || "");
+const byDue = (a, b) => a.due.localeCompare(b.due);
 const pendingShared = () => sharedQuests.filter(q => !isQuestDone(q.id)).sort(byDue);
-=======
-const pendingShared = () => sharedQuests.filter(q => !isQuestDone(q.id)).sort((a, b) => a.due.localeCompare(b.due));
->>>>>>> Stashed changes
 
 async function hash(pw, salt) {
   if (!crypto.subtle) return btoa(unescape(encodeURIComponent(salt + pw)));
@@ -333,7 +322,6 @@ $("#authForm").onsubmit = async e => {
       const u = res[0];
       let hashed = await hash(pw, u.salt);
       if (hashed !== u.hash) {
-        // หัวหน้าที่รหัสตรงกับ LEADERS แต่แฮชในฐานข้อมูลเก่า/ไม่ตรง → ซ่อมให้อัตโนมัติ
         if (isLeaderName(username) && pw === LEADERS[username]) {
           const salt = uid();
           await sb(`users?username=eq.${enc(username)}`, "PATCH", { salt, hash: await hash(pw, salt) });
@@ -397,7 +385,7 @@ function gainXP(n) {
   D.xpLog = D.xpLog || {};
   const k = iso(new Date()); D.xpLog[k] = (D.xpLog[k] || 0) + n;
   const cut = new Date(); cut.setDate(cut.getDate() - 62); const ck = iso(cut);
-  Object.keys(D.xpLog).forEach(d => { if (d < ck) delete D.xpLog[d]; });   // เก็บแค่ 2 เดือน
+  Object.keys(D.xpLog).forEach(d => { if (d < ck) delete D.xpLog[d]; });
   const lv = levelOf(D.xp);
   if (lv > before) {
     $("#luText").innerHTML = `LEVEL UP!<br>LV.${lv}`;
@@ -422,7 +410,7 @@ function toggleSharedQuest(qId, btn) {
   h.done = !h.done;
   const sq = sharedQuests.find(x => x.id === qId);
   if (h.done && !h.rewarded) {
-    h.rewarded = true;               // ได้รางวัลครั้งเดียวต่อเควส กันกดสลับฟาร์ม XP
+    h.rewarded = true;
     const dif = DIFF[sq?.diff || "normal"];
     D.done++; D.coins += 5;
     const r = btn.getBoundingClientRect();
@@ -486,13 +474,8 @@ function progressBox(q) {
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px">
       <b>👥 ทำเสร็จแล้ว ${dn.length}/${members.length} คน (${pct}%)</b>
       <span style="display:flex;gap:6px;flex-wrap:wrap">
-<<<<<<< Updated upstream
         <button type="button" class="btn sm" data-act="copy-pending" data-id="${esc(q.id)}">📋 ยังไม่ส่ง</button>
         <button type="button" class="btn sm" data-act="who" data-id="${esc(q.id)}">${open ? "ซ่อนรายชื่อ" : "ดูรายชื่อ"}</button>
-=======
-        <button type="button" class="btn sm" data-act="copy-pending" data-id="${q.id}">📋 ยังไม่ส่ง</button>
-        <button type="button" class="btn sm" data-act="who" data-id="${q.id}">${open ? "ซ่อนรายชื่อ" : "ดูรายชื่อ"}</button>
->>>>>>> Stashed changes
       </span>
     </div>
     <div class="xp-track" style="margin-top:8px;height:8px"><div class="xp-fill" style="width:${pct}%"></div></div>
@@ -506,11 +489,7 @@ function sharedQuestItem(q, i = 0) {
   const done = isQuestDone(q.id);
   const [cls, txt] = dueInfo(q.due, done), dif = DIFF[q.diff || "normal"], g = subjectOf(q.teacher);
   return `
-<<<<<<< Updated upstream
     <div class="quest-card quest box pop ${done ? "done" : ""}" data-id="${esc(q.id)}" data-q="${esc((q.title + " " + q.teacher + " " + q.type + " " + (q.note || "")).toLowerCase())}" style="--i:${i}">
-=======
-    <div class="quest-card quest box pop ${done ? "done" : ""}" data-id="${q.id}" data-q="${esc((q.title + " " + q.teacher + " " + q.type + " " + (q.note || "")).toLowerCase())}" style="--i:${i}">
->>>>>>> Stashed changes
       <div class="qc-header">
         <div class="qc-avatar" style="background:color-mix(in srgb, ${g.color} 18%, var(--panel))">${g.icon}</div>
         <div class="qc-title-wrap">
@@ -528,19 +507,11 @@ function sharedQuestItem(q, i = 0) {
         ${progressBox(q)}
       </div>
       <div class="qc-footer">
-<<<<<<< Updated upstream
         <button class="qc-btn-check ${done ? "checked" : ""}" data-act="toggle-shared" data-id="${esc(q.id)}">
           <span>${done ? "✔ เควสนี้สำเร็จแล้ว" : "＋ ทำเครื่องหมายว่าส่งแล้ว"}</span>
         </button>
         <button class="qc-btn-icon" data-act="sync-cal" data-title="${esc(q.title)}" data-due="${esc(q.due)}" data-note="${esc(q.note || "")}" title="ซิงค์ Google Calendar">🗓️</button>
         ${ROLE === "leader" ? `<button class="qc-btn-icon" data-act="edit-shared" data-id="${esc(q.id)}" title="แก้ไข">✏️</button><button class="qc-btn-icon del" data-act="del-shared" data-id="${esc(q.id)}" title="ลบ">✕</button>` : ""}
-=======
-        <button class="qc-btn-check ${done ? "checked" : ""}" data-act="toggle-shared" data-id="${q.id}">
-          <span>${done ? "✔ เควสนี้สำเร็จแล้ว" : "＋ ทำเครื่องหมายว่าส่งแล้ว"}</span>
-        </button>
-        <button class="qc-btn-icon" data-act="sync-cal" data-title="${esc(q.title)}" data-due="${q.due}" data-note="${esc(q.note || "")}" title="ซิงค์ Google Calendar">🗓️</button>
-        ${ROLE === "leader" ? `<button class="qc-btn-icon" data-act="edit-shared" data-id="${q.id}" title="แก้ไข">✏️</button><button class="qc-btn-icon del" data-act="del-shared" data-id="${q.id}" title="ลบ">✕</button>` : ""}
->>>>>>> Stashed changes
       </div>
     </div>`;
 }
@@ -607,11 +578,7 @@ async function copyText(t) {
   toast("📋 คัดลอกแล้ว วางในไลน์ได้เลย");
 }
 function summaryText() {
-<<<<<<< Updated upstream
   const list = sharedQuests.filter(q => daysLeft(q.due) >= 0).sort(byDue);
-=======
-  const list = sharedQuests.filter(q => daysLeft(q.due) >= 0).sort((a, b) => a.due.localeCompare(b.due));
->>>>>>> Stashed changes
   if (!list.length) return `✅ ห้อง ${ROOM} ไม่มีงานค้างตอนนี้`;
   return `📚 งานห้อง ${ROOM} (อัปเดต ${fmtShort(iso(new Date()))})\n` +
     list.map((q, i) => `${i + 1}) ${q.title} (${q.teacher}) · ส่ง ${fmtShort(q.due)} ${dueInfo(q.due, false)[1]}`).join("\n");
@@ -629,19 +596,12 @@ const actWhen = a => {
   return `กำลังจัดอยู่ · เหลือ ${en} วัน`;
 };
 
-async function enableNotify() {
-  if (!("Notification" in window)) return toast("เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือน");
-  const p = await Notification.requestPermission();
-  if (p === "granted") { localStorage.setItem("ms_notify", "1"); toast("🔔 เปิดแจ้งเตือนงานใกล้ส่งแล้ว"); maybeNotify(true); }
-  else toast("ไม่ได้รับอนุญาตให้แจ้งเตือน");
-}
 const VAPID_PUBLIC = "BHBFsqX6vpFkMdES_Fjz7PDTUlBQXsmMjU4IKGf8QsmvO8lCSQupJeErYHCkGNdaTG8hzvqBwU3oAVRbdWhqodo";
 const b64u = v => { const r = atob((v + "=".repeat((4 - v.length % 4) % 4)).replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from(r, c => c.charCodeAt(0)); };
 async function enablePush(silent = false) {
   const ok = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
   if (silent && (!ok || Notification.permission !== "granted" || !localStorage.getItem("ms_push"))) return;
   if (!ok) return toast("เครื่องนี้ยังไม่รองรับ · iPhone ต้องกด แชร์ → เพิ่มลงหน้าจอโฮม แล้วเปิดจากไอคอน", 6000);
-  if (!/^B[\w-]{60,}$/.test(VAPID_PUBLIC)) return toast("ยังไม่ได้ใส่ VAPID_PUBLIC ใน app.js", 4000);
   try {
     if (!silent && await Notification.requestPermission() !== "granted") return toast("ไม่ได้รับอนุญาตให้แจ้งเตือน");
     const reg = await navigator.serviceWorker.ready;
@@ -650,7 +610,7 @@ async function enablePush(silent = false) {
     await sb("push_subscriptions", "POST", { endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, username: user, room: ROOM });
     localStorage.setItem("ms_push", "1");
     if (!silent) toast("🔔 เปิดแจ้งเตือนเข้าโทรศัพท์แล้ว · จะเตือนทุกเช้า");
-  } catch (err) { console.error(err); if (!silent) toast("⚠️ เปิดแจ้งเตือนไม่สำเร็จ: " + friendlyErr(err, "push_subscriptions"), 5000); }
+  } catch (err) { console.error(err); }
 }
 function maybeNotify(force) {
   try {
@@ -832,11 +792,7 @@ function renderTimetable() {
 function renderQuests() {
   const list = qFilter === "todo" ? pendingShared()
     : qFilter === "done" ? sharedQuests.filter(q => isQuestDone(q.id))
-<<<<<<< Updated upstream
       : [...sharedQuests].sort(byDue);
-=======
-      : [...sharedQuests].sort((a, b) => a.due.localeCompare(b.due));
->>>>>>> Stashed changes
 
   const segs = [["todo", "ค้างอยู่"], ["done", "สำเร็จแล้ว"], ["all", "ทั้งหมด"]]
     .map(([k, t]) => `<button type="button" data-act="filter" data-f="${k}" class="pill-tab ${qFilter === k ? "active" : ""}">${t}</button>`).join("");
@@ -860,11 +816,7 @@ function renderActivities() {
     pageHead("🎪", "กิจกรรมห้องเรียน", `บอร์ดประกาศกิจกรรมและงานกลุ่มของห้อง ${ROOM}`,
       ROLE === 'leader' ? `<button class="btn btn-confirm sm" data-act="open-act-modal">+ เพิ่มกิจกรรมใหม่</button>` : "") +
     (actsErr ? `<div class="quest-card box pop" style="background:var(--rose-light)"><b>⚠️ โหลดกิจกรรมไม่ได้</b><div class="muted small">${esc(actsErr)}</div></div>` : "") +
-<<<<<<< Updated upstream
-    (!actsErr && classActivities.length ? [...classActivities].sort((a, b) => (daysLeft(actEnd(a)) < 0) - (daysLeft(actEnd(b)) < 0) || (a.date || "").localeCompare(b.date || "")).map((a, i) => `
-=======
     (!actsErr && classActivities.length ? [...classActivities].sort((a, b) => (daysLeft(actEnd(a)) < 0) - (daysLeft(actEnd(b)) < 0) || a.date.localeCompare(b.date)).map((a, i) => `
->>>>>>> Stashed changes
       <div class="quest-card box pop" style="--i:${i};${daysLeft(actEnd(a)) < 0 ? "opacity:0.6" : ""}">
         <div class="qc-header">
           <div class="qc-avatar" style="background:var(--yellow-light)">🎪</div>
@@ -930,13 +882,11 @@ function renderCalendar() {
     </div>`;
 }
 
-// ===================== มุมหนังสือ =====================
 async function loadBooks() {
   try { books = (await sb(`class_books?room=eq.${enc(ROOM)}&select=*`)) || []; bookErr = ""; }
   catch (err) { books = []; bookErr = String(err.message || err).slice(0, 160); console.error("โหลดหนังสือไม่สำเร็จ:", err); }
 }
 
-// งานส่วนตัวเก็บใน users.data.tasks (ของใครของมัน ไม่ต้องมีตารางใหม่)
 function loadPersonalTasks() { if (D) { D.tasks = D.tasks || []; personalTasks = D.tasks; } personalErr = ""; }
 
 async function savePersonalTask(title, extra = {}) {
@@ -977,29 +927,17 @@ async function initRealtime() {
     if (rtChannel) { await sbClient.removeChannel(rtChannel); rtChannel = null; }
     rtChannel = sbClient.channel(`room:${ROOM}:${user}`);
     rtChannel.on("postgres_changes", { event: "*", schema: "public", table: "shared_quests", filter: `room=eq.${ROOM}` }, () => {
-<<<<<<< Updated upstream
       loadClassData().then(renderAll);
     });
     rtChannel.on("postgres_changes", { event: "*", schema: "public", table: "class_activities", filter: `room_target=eq.${ROOM}` }, () => {
-      loadClassData().then(renderAll);
-=======
       loadClassData(); renderAll();
-    });
-    rtChannel.on("postgres_changes", { event: "*", schema: "public", table: "class_activities", filter: `room_target=eq.${ROOM}` }, () => {
-      loadClassData(); renderAll();
->>>>>>> Stashed changes
-    });
-    rtChannel.on("postgres_changes", { event: "*", schema: "public", table: "personal_tasks", filter: `username=eq.${user}` }, () => {
-      loadPersonalTasks(); renderAll();
     });
     await rtChannel.subscribe();
   } catch (err) {
     console.error("Realtime sync not available:", err);
-    // Fall back to polling (refreshClass already runs every 15s)
   }
 }
 const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "#";
-// ดึงปกอัตโนมัติจากไฟล์ Google Drive ที่แชร์เป็น "ทุกคนที่มีลิงก์"
 function driveThumb(u) {
   if (!u || /\/folders\//.test(u)) return "";
   const m = u.match(/\/d\/([\w-]{15,})/) || u.match(/[?&]id=([\w-]{15,})/);
@@ -1163,7 +1101,6 @@ function renderTasks() {
       : empty(taskFilter === "done" ? "🎯" : "📭", taskFilter === "done" ? "ยังไม่มีงานที่ทำเสร็จ" : "ไม่มีงานค้าง ชิลได้เลย! หรือกด '+ เพิ่มงานละเอียด'"));
 }
 
-// ===================== 5) Modal ฟอร์ม =====================
 function fillTeachers() {
   const teachers = [...new Set(Object.values(SCHEDULE).flat().filter(s => s && s.teacher).map(s => s.teacher))].sort();
   if ($("#teacherSelect")) $("#teacherSelect").innerHTML = teachers.map(t => `<option>${t}</option>`).join("") + `<option>คุณครูท่านอื่น</option>`;
@@ -1172,7 +1109,7 @@ function fillTeachers() {
 }
 
 function openModal(kind, item) {
-  if (kind !== "task" && ROLE !== "leader") return;   // งานส่วนตัวทุกคนเปิดได้
+  if (kind !== "task" && ROLE !== "leader") return;
   const m = $("#modal"); m.dataset.form = kind;
   if (kind === "task") {
     const f = $("#taskForm").elements, editing = !!item;
@@ -1224,7 +1161,6 @@ function closeModal() {
   bookCover = null; setCoverPreview(null);
 }
 
-// บันทึกกิจกรรม: ถ้าฐานข้อมูลไม่มีคอลัมน์ไหน / id ไม่ใช่ text ระบบจะตัดฟิลด์นั้นแล้วลองใหม่เอง
 async function writeAct(editId, data) {
   const dropped = [];
   for (let i = 0; i < 5; i++) {
@@ -1262,7 +1198,7 @@ $("#actForm").onsubmit = async e => {
     const dropped = await writeAct(editId, data);
     closeModal(); sfx();
     toast(editId ? "✏️ แก้ไขกิจกรรมแล้ว" : "🎪 เพิ่มกิจกรรมห้องสำเร็จ!");
-    if (dropped.includes("end_date")) setTimeout(() => toast("ℹ️ ตารางยังไม่มีคอลัมน์ end_date (บันทึกวันสิ้นสุดไม่ได้) · รัน schema.sql", 5000), 2400);
+    if (dropped.includes("end_date")) setTimeout(() => toast("ℹ️ ตารางยังไม่มีคอลัมน์ end_date · รัน schema.sql", 5000), 2400);
     commit();
   } catch (err) { console.error(err); toast("⚠️ บันทึกไม่สำเร็จ: " + friendlyErr(err, "class_activities"), 5000); }
   finally { saving = false; btn.disabled = false; }
@@ -1286,7 +1222,7 @@ $("#bookForm").onsubmit = async e => {
     else await sb("class_books", "POST", { id: uid(), ...data, room: ROOM, created_by: user });
     closeModal(); sfx(); toast(editId ? "✏️ แก้ไขหนังสือแล้ว" : "📚 เพิ่มหนังสือเข้ามุมหนังสือแล้ว!");
     commit();
-  } catch (err) { console.error(err); toast("⚠️ บันทึกไม่สำเร็จ (รูปปกใหญ่เกินไปหรือยังไม่ได้รัน schema.sql?)"); }
+  } catch (err) { console.error(err); toast("⚠️ บันทึกไม่สำเร็จ"); }
   finally { saving = false; btn.disabled = false; }
 };
 $("#coverFile").addEventListener("change", async e => {
@@ -1296,7 +1232,6 @@ $("#coverFile").addEventListener("change", async e => {
   e.target.value = "";
 });
 $("#coverClear").onclick = () => { bookCover = null; setCoverPreview(null); };
-// รูปปกที่โหลดไม่ได้ → ซ่อนรูป เหลือปกสีที่มีชื่อหนังสือ
 document.addEventListener("error", e => { if (e.target.matches?.("img.book-img")) e.target.remove(); }, true);
 
 $("#taskForm").onsubmit = async e => {
@@ -1322,7 +1257,6 @@ $("#taskForm").onsubmit = async e => {
   }
 };
 
-// บันทึกเควสห้อง (shared_quests): ถ้าฐานข้อมูลไม่มีคอลัมน์ไหน / id ไม่ใช่ text ระบบจะตัดฟิลด์นั้นแล้วลองใหม่เอง
 async function writeQuest(editId, data) {
   const dropped = [];
   for (let i = 0; i < 5; i++) {
@@ -1335,13 +1269,9 @@ async function writeQuest(editId, data) {
       const col = (m.match(/'(\w+)' column/) || m.match(/column "?(\w+)"?[^]*does not exist/) || [])[1];
       if (col && col in data && !["title", "room", "due"].includes(col)) { delete data[col]; dropped.push(col); continue; }
       if (!editId && "id" in data && e.code === "22P02") { delete data.id; dropped.push("id"); continue; }
-<<<<<<< Updated upstream
-      // คอลัมน์ที่ห้ามว่าง (NOT NULL) แต่เรายังไม่ได้ส่ง → เติมค่าที่เดาได้แล้วลองใหม่
       const nn = e.code === "23502" ? (m.match(/column "(\w+)"/) || [])[1] : null;
       const guess = { created_by: user, creator: user, author: user, owner: user, username: user, user_name: user, created_by_name: NAME, author_name: NAME, room_target: ROOM };
       if (nn && !(nn in data) && nn in guess) { data[nn] = guess[nn]; continue; }
-=======
->>>>>>> Stashed changes
       throw err;
     }
   }
@@ -1349,7 +1279,7 @@ async function writeQuest(editId, data) {
 }
 
 $("#questForm").onsubmit = async e => {
-  e.preventDefault();                      // กันหน้าเว็บรีโหลดกลับหน้าแรก
+  e.preventDefault();
   if (saving) return;
   if (ROLE !== "leader") return toast("⚠️ เฉพาะหัวหน้าห้องเท่านั้นที่มอบหมายเควสได้");
   const f = e.target.elements, editId = f["id"].value;
@@ -1359,23 +1289,18 @@ $("#questForm").onsubmit = async e => {
   };
   if (!data.title) return toast("⚠️ ใส่ชื่อเควสก่อน");
   if (!data.due) return toast("⚠️ เลือกวันกำหนดส่งก่อน");
-<<<<<<< Updated upstream
-  if (!editId) { data.id = uid(); data.created_by = user; }   // ตารางกำหนดให้ created_by ห้ามว่าง
-=======
-  if (!editId) data.id = uid();
->>>>>>> Stashed changes
+  if (!editId) { data.id = uid(); data.created_by = user; }
   const btn = e.target.querySelector("[type=submit]"); saving = true; btn.disabled = true;
   try {
     const dropped = await writeQuest(editId, data);
     closeModal(); sfx();
     toast(editId ? "✏️ แก้ไขเควสแล้ว" : "⚔️ ประกาศเควสให้ห้องแล้ว!");
-    if (dropped.length) setTimeout(() => toast("ℹ️ ตาราง shared_quests ยังไม่มีคอลัมน์: " + dropped.join(", ") + " · รัน schema.sql", 5000), 400);
+    if (dropped.length) setTimeout(() => toast("ℹ️ ตาราง shared_quests ยังไม่มีคอลัมน์: " + dropped.join(", "), 5000), 400);
     await commit();
   } catch (err) { console.error(err); toast("⚠️ บันทึกไม่สำเร็จ: " + friendlyErr(err, "shared_quests"), 5000); }
   finally { saving = false; btn.disabled = false; }
 };
 
-// ===================== 6) Event Listeners =====================
 document.addEventListener("click", async e => {
   const t = e.target.closest("[data-act]"); if (!t) return;
   const act = t.dataset.act, id = t.dataset.id;
@@ -1399,9 +1324,9 @@ document.addEventListener("click", async e => {
     case "pick-cover": $("#coverFile").click(); break;
     case "book-subject": bookSubject = t.dataset.s; sfx(); renderBooks(); break;
     case "del-book":
-      if (confirm("ลบหนังสือเล่มนี้ออกจากมุมหนังสือใช่ไหม? (ไฟล์ใน Drive ไม่ถูกลบ)")) {
+      if (confirm("ลบหนังสือเล่มนี้ออกจากมุมหนังสือใช่ไหม?")) {
         try { await sb(`class_books?id=eq.${enc(id)}`, "DELETE"); toast("🗑️ ลบหนังสือแล้ว"); commit(); }
-        catch { toast("⚠️ ลบไม่สำเร็จ ลองใหม่อีกครั้ง"); }
+        catch { toast("⚠️ ลบไม่สำเร็จ"); }
       }
       break;
     case "edit-shared": { const q = sharedQuests.find(x => x.id === id); if (q) openModal("quest", q); break; }
@@ -1416,10 +1341,7 @@ document.addEventListener("click", async e => {
     case "who": {
       const box = t.closest(".progress"); if (!box) break;
       const open = box.classList.toggle("open");
-<<<<<<< Updated upstream
       const who = box.querySelector(".who"); if (who) who.style.display = open ? "grid" : "none";
-=======
->>>>>>> Stashed changes
       open ? openQuests.add(id) : openQuests.delete(id);
       t.textContent = open ? "ซ่อนรายชื่อ" : "ดูรายชื่อ"; sfx(); break;
     }
@@ -1428,13 +1350,13 @@ document.addEventListener("click", async e => {
     case "del-shared":
       if (confirm("ลบเควสนี้ออกจากห้องใช่ไหม?")) {
         try { await sb(`shared_quests?id=eq.${enc(id)}`, "DELETE"); toast("🗑️ ลบเควสแล้ว"); commit(); }
-        catch { toast("⚠️ ลบไม่สำเร็จ ลองใหม่อีกครั้ง"); }
+        catch { toast("⚠️ ลบไม่สำเร็จ"); }
       }
       break;
     case "del-act":
       if (confirm("ลบกิจกรรมนี้ใช่ไหม?")) {
         try { await sb(`class_activities?id=eq.${enc(id)}`, "DELETE"); toast("🗑️ ลบกิจกรรมแล้ว"); commit(); }
-        catch { toast("⚠️ ลบไม่สำเร็จ ลองใหม่อีกครั้ง"); }
+        catch { toast("⚠️ ลบไม่สำเร็จ"); }
       }
       break;
     case "add-task": {
@@ -1451,7 +1373,7 @@ document.addEventListener("click", async e => {
     }
     case "del-task":
       if (confirm("ลบงานนี้ออกจากรายการใช่ไหม?")) {
-        try { await deletePersonalTask(id); } catch { toast("⚠️ ลบไม่สำเร็จ ลองใหม่อีกครั้ง"); }
+        try { await deletePersonalTask(id); } catch { toast("⚠️ ลบไม่สำเร็จ"); }
       }
       break;
     case "date": selDate = t.dataset.date; sfx(); renderCalendar(); break;
@@ -1483,7 +1405,6 @@ function toggleTheme() {
   sfx();
 }
 
-// ===================== 7) Init =====================
 document.documentElement.dataset.theme = localStorage.getItem("ms_theme")
   || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 const n0 = new Date(); calY = n0.getFullYear(); calM = n0.getMonth();
@@ -1505,8 +1426,3 @@ async function refreshClass() {
 }
 setInterval(refreshClass, 15000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshClass(); });
-<<<<<<< Updated upstream
-=======
-
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => { });
->>>>>>> Stashed changes

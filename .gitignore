@@ -1,9 +1,6 @@
 node_modules/
-.claude/
-supabase/.temp/
-<<<<<<< Updated upstream
 .env
-.DS_Store
+supabase/.temp/
 cli-latest
 gotrue-version
 pooler-url
@@ -13,8 +10,3 @@ rest-version
 storage-migration
 storage-version
 linked-project.json
-node_modules/
-.env
-=======
-*.log
->>>>>>> Stashed changes
