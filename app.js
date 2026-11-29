@@ -2,7 +2,7 @@
 const SUPABASE_URL = "https://dmiunmotmbnsswspnzjt.supabase.co";
 const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRtaXVubW90bWJuc3N3c3Buemp0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcxMjY0MDMsImV4cCI6MjA5MjcwMjQwM30.euitW1by8xkBnH3YtTOf2v6gWazVJLebyPDXF_COOYM"; // (ใช้คีย์ของคุณตัวเดิมได้เลยครับ)
 
-const sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const sbClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;   // ถ้า CDN โหลดไม่ได้ แอปยังทำงานต่อ (ไม่มี realtime)
 
 // 👑 ตั้งค่ารายชื่อบัญชีหัวหน้าห้อง (เพิ่มชื่อและรหัสผ่านได้หลายคน)
 const LEADERS = {
@@ -269,7 +269,8 @@ function put(id, html) {
   el.innerHTML = html; el._h = html;
 }
 const PUT = new Proxy({}, { set(_, id, html) { put(id, html); return true; } });
-const pendingShared = () => sharedQuests.filter(q => !isQuestDone(q.id)).sort((a, b) => a.due.localeCompare(b.due));
+const byDue = (a, b) => (a.due || "").localeCompare(b.due || "");
+const pendingShared = () => sharedQuests.filter(q => !isQuestDone(q.id)).sort(byDue);
 
 async function hash(pw, salt) {
   if (!crypto.subtle) return btoa(unescape(encodeURIComponent(salt + pw)));
@@ -477,8 +478,8 @@ function progressBox(q) {
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px">
       <b>👥 ทำเสร็จแล้ว ${dn.length}/${members.length} คน (${pct}%)</b>
       <span style="display:flex;gap:6px;flex-wrap:wrap">
-        <button type="button" class="btn sm" data-act="copy-pending" data-id="${q.id}">📋 ยังไม่ส่ง</button>
-        <button type="button" class="btn sm" data-act="who" data-id="${q.id}">${open ? "ซ่อนรายชื่อ" : "ดูรายชื่อ"}</button>
+        <button type="button" class="btn sm" data-act="copy-pending" data-id="${esc(q.id)}">📋 ยังไม่ส่ง</button>
+        <button type="button" class="btn sm" data-act="who" data-id="${esc(q.id)}">${open ? "ซ่อนรายชื่อ" : "ดูรายชื่อ"}</button>
       </span>
     </div>
     <div class="xp-track" style="margin-top:8px;height:8px"><div class="xp-fill" style="width:${pct}%"></div></div>
@@ -492,7 +493,7 @@ function sharedQuestItem(q, i = 0) {
   const done = isQuestDone(q.id);
   const [cls, txt] = dueInfo(q.due, done), dif = DIFF[q.diff || "normal"], g = subjectOf(q.teacher);
   return `
-    <div class="quest-card quest box pop ${done ? "done" : ""}" data-id="${q.id}" data-q="${esc((q.title + " " + q.teacher + " " + q.type + " " + (q.note || "")).toLowerCase())}" style="--i:${i}">
+    <div class="quest-card quest box pop ${done ? "done" : ""}" data-id="${esc(q.id)}" data-q="${esc((q.title + " " + q.teacher + " " + q.type + " " + (q.note || "")).toLowerCase())}" style="--i:${i}">
       <div class="qc-header">
         <div class="qc-avatar" style="background:color-mix(in srgb, ${g.color} 18%, var(--panel))">${g.icon}</div>
         <div class="qc-title-wrap">
@@ -510,11 +511,11 @@ function sharedQuestItem(q, i = 0) {
         ${progressBox(q)}
       </div>
       <div class="qc-footer">
-        <button class="qc-btn-check ${done ? "checked" : ""}" data-act="toggle-shared" data-id="${q.id}">
+        <button class="qc-btn-check ${done ? "checked" : ""}" data-act="toggle-shared" data-id="${esc(q.id)}">
           <span>${done ? "✔ เควสนี้สำเร็จแล้ว" : "＋ ทำเครื่องหมายว่าส่งแล้ว"}</span>
         </button>
-        <button class="qc-btn-icon" data-act="sync-cal" data-title="${esc(q.title)}" data-due="${q.due}" data-note="${esc(q.note || "")}" title="ซิงค์ Google Calendar">🗓️</button>
-        ${ROLE === "leader" ? `<button class="qc-btn-icon" data-act="edit-shared" data-id="${q.id}" title="แก้ไข">✏️</button><button class="qc-btn-icon del" data-act="del-shared" data-id="${q.id}" title="ลบ">✕</button>` : ""}
+        <button class="qc-btn-icon" data-act="sync-cal" data-title="${esc(q.title)}" data-due="${esc(q.due)}" data-note="${esc(q.note || "")}" title="ซิงค์ Google Calendar">🗓️</button>
+        ${ROLE === "leader" ? `<button class="qc-btn-icon" data-act="edit-shared" data-id="${esc(q.id)}" title="แก้ไข">✏️</button><button class="qc-btn-icon del" data-act="del-shared" data-id="${esc(q.id)}" title="ลบ">✕</button>` : ""}
       </div>
     </div>`;
 }
@@ -581,7 +582,7 @@ async function copyText(t) {
   toast("📋 คัดลอกแล้ว วางในไลน์ได้เลย");
 }
 function summaryText() {
-  const list = sharedQuests.filter(q => daysLeft(q.due) >= 0).sort((a, b) => a.due.localeCompare(b.due));
+  const list = sharedQuests.filter(q => daysLeft(q.due) >= 0).sort(byDue);
   if (!list.length) return `✅ ห้อง ${ROOM} ไม่มีงานค้างตอนนี้`;
   return `📚 งานห้อง ${ROOM} (อัปเดต ${fmtShort(iso(new Date()))})\n` +
     list.map((q, i) => `${i + 1}) ${q.title} (${q.teacher}) · ส่ง ${fmtShort(q.due)} ${dueInfo(q.due, false)[1]}`).join("\n");
@@ -802,7 +803,7 @@ function renderTimetable() {
 function renderQuests() {
   const list = qFilter === "todo" ? pendingShared()
     : qFilter === "done" ? sharedQuests.filter(q => isQuestDone(q.id))
-      : [...sharedQuests].sort((a, b) => a.due.localeCompare(b.due));
+      : [...sharedQuests].sort(byDue);
 
   const segs = [["todo", "ค้างอยู่"], ["done", "สำเร็จแล้ว"], ["all", "ทั้งหมด"]]
     .map(([k, t]) => `<button type="button" data-act="filter" data-f="${k}" class="pill-tab ${qFilter === k ? "active" : ""}">${t}</button>`).join("");
@@ -826,7 +827,7 @@ function renderActivities() {
     pageHead("🎪", "กิจกรรมห้องเรียน", `บอร์ดประกาศกิจกรรมและงานกลุ่มของห้อง ${ROOM}`,
       ROLE === 'leader' ? `<button class="btn btn-confirm sm" data-act="open-act-modal">+ เพิ่มกิจกรรมใหม่</button>` : "") +
     (actsErr ? `<div class="quest-card box pop" style="background:var(--rose-light)"><b>⚠️ โหลดกิจกรรมไม่ได้</b><div class="muted small">${esc(actsErr)}</div></div>` : "") +
-    (!actsErr && classActivities.length ? [...classActivities].sort((a, b) => (daysLeft(actEnd(a)) < 0) - (daysLeft(actEnd(b)) < 0) || a.date.localeCompare(b.date)).map((a, i) => `
+    (!actsErr && classActivities.length ? [...classActivities].sort((a, b) => (daysLeft(actEnd(a)) < 0) - (daysLeft(actEnd(b)) < 0) || (a.date || "").localeCompare(b.date || "")).map((a, i) => `
       <div class="quest-card box pop" style="--i:${i};${daysLeft(actEnd(a)) < 0 ? "opacity:0.6" : ""}">
         <div class="qc-header">
           <div class="qc-avatar" style="background:var(--yellow-light)">🎪</div>
@@ -939,10 +940,10 @@ async function initRealtime() {
     if (rtChannel) { await sbClient.removeChannel(rtChannel); rtChannel = null; }
     rtChannel = sbClient.channel(`room:${ROOM}:${user}`);
     rtChannel.on("postgres_changes", { event: "*", schema: "public", table: "shared_quests", filter: `room=eq.${ROOM}` }, () => {
-      loadClassData(); renderAll();
+      loadClassData().then(renderAll);
     });
     rtChannel.on("postgres_changes", { event: "*", schema: "public", table: "class_activities", filter: `room_target=eq.${ROOM}` }, () => {
-      loadClassData(); renderAll();
+      loadClassData().then(renderAll);
     });
     rtChannel.on("postgres_changes", { event: "*", schema: "public", table: "personal_tasks", filter: `username=eq.${user}` }, () => {
       loadPersonalTasks(); renderAll();
@@ -1360,6 +1361,7 @@ document.addEventListener("click", async e => {
     case "who": {
       const box = t.closest(".progress"); if (!box) break;
       const open = box.classList.toggle("open");
+      const who = box.querySelector(".who"); if (who) who.style.display = open ? "grid" : "none";
       open ? openQuests.add(id) : openQuests.delete(id);
       t.textContent = open ? "ซ่อนรายชื่อ" : "ดูรายชื่อ"; sfx(); break;
     }
@@ -1445,5 +1447,3 @@ async function refreshClass() {
 }
 setInterval(refreshClass, 15000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshClass(); });
-
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => { });
