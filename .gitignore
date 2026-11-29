@@ -3,3 +3,14 @@ node_modules/
 supabase/.temp/
 .env
 .DS_Store
+cli-latest
+gotrue-version
+pooler-url
+project-ref
+postgres-version
+rest-version
+storage-migration
+storage-version
+linked-project.json
+node_modules/
+.env
