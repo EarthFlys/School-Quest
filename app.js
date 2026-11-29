@@ -1277,6 +1277,48 @@ $("#taskForm").onsubmit = async e => {
   }
 };
 
+// บันทึกเควสห้อง (shared_quests): ถ้าฐานข้อมูลไม่มีคอลัมน์ไหน / id ไม่ใช่ text ระบบจะตัดฟิลด์นั้นแล้วลองใหม่เอง
+async function writeQuest(editId, data) {
+  const dropped = [];
+  for (let i = 0; i < 5; i++) {
+    try {
+      if (editId) await sb(`shared_quests?id=eq.${enc(editId)}`, "PATCH", data);
+      else await sb("shared_quests", "POST", data);
+      return dropped;
+    } catch (err) {
+      const e = errInfo(err), m = e.msg;
+      const col = (m.match(/'(\w+)' column/) || m.match(/column "?(\w+)"?[^]*does not exist/) || [])[1];
+      if (col && col in data && !["title", "room", "due"].includes(col)) { delete data[col]; dropped.push(col); continue; }
+      if (!editId && "id" in data && e.code === "22P02") { delete data.id; dropped.push("id"); continue; }
+      throw err;
+    }
+  }
+  throw new Error("ลองบันทึกหลายครั้งแล้วไม่สำเร็จ");
+}
+
+$("#questForm").onsubmit = async e => {
+  e.preventDefault();                      // กันหน้าเว็บรีโหลดกลับหน้าแรก
+  if (saving) return;
+  if (ROLE !== "leader") return toast("⚠️ เฉพาะหัวหน้าห้องเท่านั้นที่มอบหมายเควสได้");
+  const f = e.target.elements, editId = f["id"].value;
+  const data = {
+    title: f["title"].value.trim(), teacher: f["teacher"].value, type: f["type"].value,
+    due: f["due"].value, diff: f["diff"].value, note: f["note"].value.trim(), room: ROOM
+  };
+  if (!data.title) return toast("⚠️ ใส่ชื่อเควสก่อน");
+  if (!data.due) return toast("⚠️ เลือกวันกำหนดส่งก่อน");
+  if (!editId) data.id = uid();
+  const btn = e.target.querySelector("[type=submit]"); saving = true; btn.disabled = true;
+  try {
+    const dropped = await writeQuest(editId, data);
+    closeModal(); sfx();
+    toast(editId ? "✏️ แก้ไขเควสแล้ว" : "⚔️ ประกาศเควสให้ห้องแล้ว!");
+    if (dropped.length) setTimeout(() => toast("ℹ️ ตาราง shared_quests ยังไม่มีคอลัมน์: " + dropped.join(", ") + " · รัน schema.sql", 5000), 400);
+    await commit();
+  } catch (err) { console.error(err); toast("⚠️ บันทึกไม่สำเร็จ: " + friendlyErr(err, "shared_quests"), 5000); }
+  finally { saving = false; btn.disabled = false; }
+};
+
 // ===================== 6) Event Listeners =====================
 document.addEventListener("click", async e => {
   const t = e.target.closest("[data-act]"); if (!t) return;
