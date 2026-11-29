@@ -1,6 +1,7 @@
 node_modules/
 .claude/
 supabase/.temp/
+<<<<<<< Updated upstream
 .env
 .DS_Store
 cli-latest
@@ -14,3 +15,6 @@ storage-version
 linked-project.json
 node_modules/
 .env
+=======
+*.log
+>>>>>>> Stashed changes
